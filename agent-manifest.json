@@ -1,0 +1,89 @@
+{
+  "brand": "Maple Ward Local Transit",
+  "networks": [
+    {
+      "name": "maple_local_transit",
+      "front_man": "local_transit",
+      "hocon": "./maple_local_transit.network.json",
+      "description": "Check Bus #12 connections and prepare a student commuter pass draft.",
+      "tags": [
+        "civic-services",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What Bus #12 can I take from Town Hall to the Public Library after 9:20 tomorrow?",
+        "How do I prepare a student commuter pass and get a Resident Certificate tomorrow?",
+        "Can you charge my card for the student pass?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://yamatro.github.io",
+    "https://maple-ward-library.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls to the listed partner origins require visitor consent across origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "maple_local_transit",
+    "front_man": "local_transit",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4c68"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "maple_local_transit",
+        "front_man": "local_transit",
+        "aliases": [
+          "maple_local_transit",
+          "local_transit"
+        ],
+        "url": "maple_local_transit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "transit_trip",
+      "student_pass_draft"
+    ]
+  },
+  "partner_networks": [
+    {
+      "name": "Town Hall",
+      "url": "https://yamatro.github.io/maple-ward-town-hall/maple_town_hall"
+    },
+    {
+      "name": "Public Library",
+      "url": "https://maple-ward-library.netlify.app/maple_public_library"
+    }
+  ]
+}

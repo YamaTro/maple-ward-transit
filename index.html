@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Find your bus between Maple Ward, Town Hall and the Public Library. Prepare a student commuter pass for your next visit.">
+  <title>Local Transit | Maple Ward</title>
+  <link rel="icon" href="data:,">
+  <link rel="alternate" type="application/json" title="Agent manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="civic.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body class="transit">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Maple Ward <strong>Local Transit</strong></span></a>
+    <nav aria-label="On this site"><a href="#services">Services</a><a href="#planner">Visit planner</a><a href="#agencies">Other agencies</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-grid">
+      <div><p class="place-label">Maple Ward civic services</p><h1 id="page-title">Ride Bus #12</h1><p class="hero-intro">Find your bus between Maple Ward, Town Hall and the Public Library. Prepare a student commuter pass for your next visit.</p>
+      <div class="hero-links"><a class="button" href="#planner">Plan a visit</a><a href="#services">Browse services</a></div></div>
+      <aside class="hours" aria-labelledby="hours-title"><h2 id="hours-title">Opening hours</h2><p class="hours-time">10:20 am to 12:30 pm</p><p>Every day · Japan local time</p><p>Transit desk at the Public Library stop</p></aside>
+    </div>
+  </section>
+  <section id="planner" class="wrap section" aria-labelledby="planner-title">
+    <div class="section-heading"><div><h2 id="planner-title">Visit planner</h2><p>Build a checklist using the published schedules and requirements.</p></div><button class="button secondary" type="button" id="settings" disabled>AI settings</button></div>
+    <div class="workspace">
+      <div class="prompt-panel">
+        <h3>Choose a life event</h3>
+        <div class="presets" id="presets"></div>
+        <form id="prompt-form">
+          <label for="request">What do you need to do?</label>
+          <textarea id="request" rows="5" required maxlength="1000" placeholder="Describe your visit using fictional details." aria-describedby="assistant-status"></textarea>
+          <div class="prompt-footer"><button type="submit" class="button" id="run" disabled>Build my plan</button><span id="key-state">AI key needed</span></div>
+        </form>
+        <p id="assistant-status" role="status">Loading the visit planner. Service information is available below.</p>
+        <noscript><p>The visit planner needs JavaScript. Use the service information below.</p></noscript>
+      </div>
+      <div class="plan-panel" id="plan" aria-live="polite">
+        <div class="empty-plan"><h3>Your action plan</h3><p>Your checklist, visit times and fees will appear here after you build a plan.</p></div>
+      </div>
+    </div>
+    <details id="trace" class="trace"><summary>Agent Web Trace <span id="trace-count">No calls yet</span></summary><p>See the network files and tools used for this planning request.</p><ol id="trace-events"></ol></details>
+  </section>
+  <div class="wrap section services-grid">
+    <article id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Service information</h2>
+      
+<section><h3>Bus #12 morning departures</h3><p>Daily service. A single ride costs ¥200. From the Public Library stop, allow five minutes to walk to the Library card desk.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Bus 12 timetable"><table><caption>Outbound morning timetable</caption><thead><tr><th scope="col">Maple Ward</th><th scope="col">Town Hall</th><th scope="col">Public Library</th></tr></thead><tbody><tr><td>08:35</td><td>08:45</td><td>09:00</td></tr><tr><td>09:35</td><td>09:45</td><td>10:00</td></tr><tr><td>10:35</td><td>10:45</td><td>11:00</td></tr><tr><td>11:35</td><td>11:45</td><td>12:00</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bus 12 return timetable"><table><caption>Return timetable</caption><thead><tr><th scope="col">Public Library</th><th scope="col">Town Hall</th><th scope="col">Maple Ward</th></tr></thead><tbody><tr><td>10:15</td><td>10:30</td><td>10:40</td></tr><tr><td>11:15</td><td>11:30</td><td>11:40</td></tr><tr><td>12:15</td><td>12:30</td><td>12:40</td></tr></tbody></table></div></section>
+<section><h3>Student commuter pass</h3><p>A one-month student pass costs ¥2,800. Take your Resident Certificate and student ID or proof of enrollment to the Transit desk at the Public Library stop.</p><button class="button" id="manual-draft" type="button" hidden>Review &amp; Confirm</button><p role="status" id="draft-status"></p></section>
+
+    </article>
+    <aside id="agencies" class="agency-list" aria-labelledby="agencies-title">
+      <h2 id="agencies-title">Other agencies</h2><ul><li><a data-agency-link="town-hall" href="https://yamatro.github.io/maple-ward-town-hall/">Town Hall</a></li>
+<li><a data-agency-link="library" href="https://maple-ward-library.netlify.app/">Public Library</a></li></ul>
+      <p>Each agency publishes its own visit information.</p>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap"><strong>Maple Ward · Local Transit</strong><p>Fictional civic services demonstration. Service times and fees are for the demo.</p><a href="agent-manifest.json">Agent manifest</a></div></footer>
+<dialog id="settings-dialog" class="civic-dialog" aria-labelledby="settings-title">
+  <form id="settings-form">
+    <h2 id="settings-title" tabindex="-1" autofocus>AI settings</h2>
+    <p>This page keeps your key in memory and sends it only to your chosen provider. The provider also receives your prompt and the public facts used to plan the visit. Use fictional details.</p>
+    <label for="provider">Provider<select id="provider" name="provider"><option value="otari">Otari</option><option value="openrouter">OpenRouter</option></select></label>
+    <label for="api-key">API key<input id="api-key" name="key" type="password" autocomplete="off" required></label>
+    <label for="model">Tool-capable model ID<input id="model" name="model" required spellcheck="false"></label>
+    <p id="settings-status" role="status"></p>
+    <div class="dialog-buttons"><button class="button" type="submit">Use key for this page</button><button class="button secondary" id="settings-close" type="button">Close</button><button class="text-button" id="forget-key" type="button" hidden>Forget key</button></div>
+  </form>
+</dialog>
+<dialog id="consent-dialog" class="civic-dialog" aria-labelledby="consent-title">
+  <h2 id="consent-title" tabindex="-1" autofocus>Contact another agency?</h2>
+  <p id="consent-destination"></p><blockquote id="consent-request"></blockquote><p>The other network runs in your browser through your selected AI provider. This may use your provider credits.</p>
+  <form method="dialog" class="dialog-buttons"><button class="button" value="allow">Allow once</button><button class="button secondary" value="decline">Decline</button></form>
+</dialog>
+</body>
+</html>

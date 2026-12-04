@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "maple_local_transit",
+      "front_man": "local_transit",
+      "aliases": [
+        "maple_local_transit",
+        "local_transit"
+      ],
+      "url": "maple_local_transit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
