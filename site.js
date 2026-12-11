@@ -19,7 +19,7 @@ const peerWarnings = new Set();
 const siteBase = new URL("./", import.meta.url);
 const providers = {
   otari: { router: "https://api.otari.ai/api/v1", model: "alibaba/qwen3.8-flash", label: "Otari" },
-  openrouter: { router: "https://openrouter.ai/api/v1", model: "openai/gpt-4.1-mini", label: "OpenRouter" },
+  openrouter: { router: "https://openrouter.ai/api/v1", model: "openrouter/free", label: "OpenRouter" },
 };
 let engine;
 let setup;
